@@ -29,6 +29,9 @@ export function LocaleSwitch({ variant }: { variant: "sidebar" | "menu" }) {
   const router = useRouter();
   const path = stripLocale(usePathname());
 
+  // 配っているアプリの紹介ページ（/apps/〜）は日本語だけなので、切り替えを出さない
+  if (path === "/apps" || path.startsWith("/apps/")) return null;
+
   const itemClassName = (active: boolean) =>
     variant === "sidebar"
       ? cn(
