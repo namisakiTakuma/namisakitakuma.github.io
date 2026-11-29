@@ -27,11 +27,18 @@ export interface UiText {
   projectStatusOngoing: string;
   projectProblemLabel: string;
   projectTriggerLabel: string;
+  // 始まりを、本人に聞く対話で見せるときの見出し
+  projectInterviewLabel: string;
   projectFeaturesLabel: string;
   projectTechPointsLabel: string;
   projectRoleLabel: string;
   projectResultLabel: string;
-  projectTechLabel: string;
+  // プロジェクトの札の先頭に出す、誰と作ったか
+  projectTeamSolo: string;
+  projectTeamCmiru: string;
+  // インタビューの吹き出しの話し手（画面の読み上げ用。見た目には出さない）
+  projectInterviewAsker: string;
+  projectInterviewAnswerer: string;
   projectMore: string;
   // 詳細ページを作らず、外のページを直接開くカードの案内
   projectVisitSite: string;
@@ -79,11 +86,15 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     projectStatusOngoing: "進行中",
     projectProblemLabel: "背景課題",
     projectTriggerLabel: "きっかけ",
+    projectInterviewLabel: "インタビュー",
     projectFeaturesLabel: "できること",
     projectTechPointsLabel: "技術の見どころ",
     projectRoleLabel: "担当",
     projectResultLabel: "結果",
-    projectTechLabel: "使った技術",
+    projectTeamSolo: "個人",
+    projectTeamCmiru: "チーム（シーみる）",
+    projectInterviewAsker: "聞き手",
+    projectInterviewAnswerer: "並崎",
     projectMore: "詳しく見る",
     projectVisitSite: "サイトを見る",
     backToProjects: "Projects 一覧に戻る",
@@ -128,11 +139,15 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     projectStatusOngoing: "In Progress",
     projectProblemLabel: "Problem",
     projectTriggerLabel: "How It Started",
+    projectInterviewLabel: "Interview",
     projectFeaturesLabel: "What It Does",
     projectTechPointsLabel: "Technical Highlights",
     projectRoleLabel: "My Role",
     projectResultLabel: "Result",
-    projectTechLabel: "Tech Stack",
+    projectTeamSolo: "Personal",
+    projectTeamCmiru: "Team (CMIRU)",
+    projectInterviewAsker: "Interviewer",
+    projectInterviewAnswerer: "Takuma",
     projectMore: "Details",
     projectVisitSite: "Visit Site",
     backToProjects: "Back to Projects",

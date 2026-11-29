@@ -23,6 +23,10 @@ export const contactEmail = {
 export const profileIcon = "/images/profile-icon.webp";
 // 同じアイコンの動く版（9秒で1周、SVG の中の SMIL と CSS で動く）
 export const profileIconLoop = "/images/profile-icon-loop.svg";
+// Projects の詳細ページのインタビューのアイコン（同じく絵を作る側の絵）。
+// 聞き手の側は相棒のハムスターだけ、答える側（本人）は猫だけ。2つを並べると、互いの方へ少し傾いている
+export const interviewAskerIcon = "/images/interview-hamster.webp";
+export const interviewAnswererIcon = "/images/interview-cat.webp";
 
 export const profileDataByLocale: Record<Locale, ProfileData> = {
   ja: {

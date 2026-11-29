@@ -5,11 +5,16 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { MarkedText } from "@/components/marked-text";
 import { ProjectHighlight } from "@/components/project-highlight";
+import { ProjectInterview } from "@/components/project-interview";
+import { ProjectTags } from "@/components/project-tags";
 import { ProjectVideo } from "@/components/project-video";
 import { Badge } from "@/components/ui/badge";
 import { hasDetail, projectsDataByLocale } from "@/data/projects";
 import { uiTextByLocale } from "@/data/ui-text";
 import { useLocale } from "@/lib/locale";
+
+// 紹介動画を出すかどうか。今は出さない。出すときは true にする（動画のデータは data/projects.ts に残してある）
+const SHOW_PROJECT_VIDEO = false;
 
 // プロジェクトの詳細ページの中身（app/projects/[id]/page.tsx から使う）
 export function ProjectDetail({ id }: { id: string }) {
@@ -24,25 +29,29 @@ export function ProjectDetail({ id }: { id: string }) {
   const prev = projects[index - 1];
   const next = projects[index + 1];
 
-  // 始まり → できること → 技術の見どころ → 担当 → 結果 の順に並べ、中身の無い項目は出さない。
-  // 始まりの見出しは、課題からなら「背景課題」、人の声からなら「きっかけ」
+  // 本人に聞く対話（インタビュー）があるプロジェクトは、それだけを出す。
+  // まだ無いプロジェクトは、始まり → できること → 技術の見どころ → 担当 → 結果 の順に並べ、中身の無い項目は出さない。
+  // 始まりの見出しは、課題からなら「背景課題」、人の声からなら「きっかけ」にする
+  const interview = project.interview?.length ? project.interview : null;
   const details: {
     label: string;
     text?: string;
     items?: { label: string; text: string }[];
-  }[] = [
-    {
-      label:
-        project.originKind === "problem"
-          ? t.projectProblemLabel
-          : t.projectTriggerLabel,
-      text: project.origin,
-    },
-    { label: t.projectFeaturesLabel, items: project.features },
-    { label: t.projectTechPointsLabel, items: project.techPoints },
-    { label: t.projectRoleLabel, text: project.role },
-    { label: t.projectResultLabel, text: project.result },
-  ].filter((detail) => detail.text || detail.items?.length);
+  }[] = interview
+    ? []
+    : [
+        {
+          label:
+            project.originKind === "problem"
+              ? t.projectProblemLabel
+              : t.projectTriggerLabel,
+          text: project.origin,
+        },
+        { label: t.projectFeaturesLabel, items: project.features },
+        { label: t.projectTechPointsLabel, items: project.techPoints },
+        { label: t.projectRoleLabel, text: project.role },
+        { label: t.projectResultLabel, text: project.result },
+      ].filter((detail) => detail.text || detail.items?.length);
 
   return (
     <motion.article
@@ -60,13 +69,20 @@ export function ProjectDetail({ id }: { id: string }) {
       </Link>
 
       <header className="space-y-4">
-        <p className="text-sm text-neutral-500">{project.category}</p>
+        <p className="text-sm text-neutral-500">
+          <span className="font-medium text-neutral-700">
+            {project.team === "solo" ? t.projectTeamSolo : t.projectTeamCmiru}
+          </span>
+          {" / "}
+          {project.category}
+        </p>
         <h1 className="flex flex-wrap items-center gap-3 text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl [word-break:auto-phrase]">
           <span>{project.title}</span>
           {project.status === "ongoing" && (
             <Badge variant="secondary">{t.projectStatusOngoing}</Badge>
           )}
         </h1>
+        <ProjectTags tags={project.tags} />
         <p className="text-base text-neutral-700 leading-relaxed">
           {project.summary}
         </p>
@@ -99,22 +115,18 @@ export function ProjectDetail({ id }: { id: string }) {
         )}
       </header>
 
-      {project.video && (
+      {SHOW_PROJECT_VIDEO && project.video && (
         <ProjectVideo {...project.video} />
       )}
 
       <div className="space-y-8 border-t border-neutral-200 pt-8">
-        {details.map(({ label, text, items }, i) => (
+        {interview && <ProjectInterview interview={interview} />}
+        {details.map(({ label, text, items }) => (
           <section
             key={label}
             className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6"
           >
-            <h2 className="flex items-baseline gap-2 text-sm font-semibold text-neutral-900">
-              <span className="font-mono text-xs text-neutral-400">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {label}
-            </h2>
+            <h2 className="text-sm font-semibold text-neutral-900">{label}</h2>
             {items ? (
               <dl className="space-y-4">
                 {items.map((item) => (
@@ -135,18 +147,6 @@ export function ProjectDetail({ id }: { id: string }) {
             )}
           </section>
         ))}
-        <section className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
-          <h2 className="text-sm font-semibold text-neutral-900">
-            {t.projectTechLabel}
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Badge key={tag} variant="outline">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        </section>
       </div>
 
       {/* 前後のプロジェクトへ */}

@@ -9,6 +9,10 @@ interface ProjectCardFields {
   highlight?: string;
   // 一覧のカードの上に出す画像（1200:630 にそろえて public/images/projects/ に置く）。ないときは薄いアイコンだけの枠になる
   image?: { src: string; alt: string };
+  // 誰と作ったか。個人か、シーみる（チーム）か。一覧はこれで2つに分けて並べ、詳細ページでは分類の前に出す。
+  // 企業との共同制作は、タグの「企業との協業」で示す
+  team: "solo" | "cmiru";
+  // 企画の側から見たタグ（何をしたか・どう始まったか）。技術は詳細ページの「技術の見どころ」の文に書く
   tags: string[];
   status?: "ongoing";
 }
@@ -23,6 +27,9 @@ export interface ProjectItem extends ProjectCardFields {
   // 詳細ページは、作ったものの面白さと技術を見せる。始まり → できること → 技術の見どころ → 担当 → 結果 の順に出す。
   // 始まりは1〜2文に縮める
   origin: string;
+  // 作った本人に聞く形の対話。あるときは、始まり（origin）の代わりに詳細ページの最初に出す。
+  // 対談記事のように、q（聞き手の問い）は左に、a（本人の答え）は右に、それぞれアイコンと一緒に出す。a は答えを行ごとに分けたもので、最初の行は少し濃くする
+  interview?: { q: string; a: string[] }[];
   // 使う人から見て、何ができるか・どう遊ぶか
   features: { label: string; text: string }[];
   // 技術の工夫。何をどう解いたか
@@ -55,19 +62,46 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
   ja: [
     {
       id: "picotouch",
-      title: "アニマル ピコタッチ（NFCボードゲーム）",
+      title: "アニマル ピコタッチ",
       category: "新規事業 / 企画開発 / エンタメ",
       summary:
-        "NFCカードをタッチして遊ぶ、家族向けのHit&Blow形式のボードゲーム。iOSアプリと連動する。",
-      highlight: "==ボードゲームマーケット（幕張メッセ）で展示==、Amazonで販売中",
+        "カードをスマホにタッチして遊ぶ数字推理ボードゲーム。家族や友達と、勝負にしてみてね。",
+      highlight: "==幕張メッセのボードゲームマーケットで展示==、Amazonで販売中",
       image: {
         src: "/images/projects/picotouch.webp",
         alt: "アニマル ピコタッチのロゴと、動物が描かれたカード",
       },
-      tags: ["Flutter", "GCP", "NFC", "iOS"],
+      team: "cmiru",
+      tags: ["企業との協業", "ゲーム企画", "展示会出展"],
       originKind: "problem",
       origin:
         "役員として経営に携わるシーみるに、取引先企業から、NFCカードの販売を広げたいという相談があった。NFC名刺などのビジネス向けが中心だったため、自分たちも作ってみたかったゲームとして、家族で遊べる形にすることにした。",
+      interview: [
+        {
+          q: "どんなゲームなんですか？",
+          a: [
+            "Hit&Blowのようにみんなで1つの数字を当てるゲームです！",
+            "答えるたびに、数字も場所も合っている「Hit」と、数字だけ合っている「Blow」の2つのヒントが出ます。それを手がかりに、最初に当てた人の勝ちです。",
+            "答える権利は、カードをスマホにタッチした人のものです。",
+          ],
+        },
+        {
+          q: "どうしてカードをタッチする形にしたんですか？",
+          a: [
+            "カードを使ってタッチしてもらうことで新しいゲーム性を演出することができました。",
+            "順番に答えるのではなく、答えたい人がタッチして答えます。答えが分かりかけてくる終盤は、全員が一気にタッチしにくるので、一瞬の速さの勝負になるんです。",
+            "それに、ゲームの進行は1つのスマホの画面にまとめているので、全員が同じ場所を見るようになります。答えた履歴は、それぞれのスマホのブラウザから見られます。",
+          ],
+        },
+        {
+          q: "実際に遊んでもらって、どうでしたか？",
+          a: [
+            "思っていたより幅広い人に楽しんでもらえました。",
+            "幕張メッセのボードゲームマーケットに出展して、家族連れだけでなく、海外から来た方にも遊んでもらえました。",
+            "今はAmazonで販売しているので、気になった方はぜひ。",
+          ],
+        },
+      ],
       features: [
         {
           label: "相棒を選ぶ",
@@ -104,13 +138,14 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         "ターゲットをファミリー層へ広げる方針を立て、NFCカードを使ったHit&Blow形式のボードゲームを企画した。アプリとWebの役割分担も設計した。",
       result:
         "2025年12月に==幕張メッセ開催のボードゲームマーケットで展示==し、海外来場者からファミリー層まで幅広く好評を得た。現在はAmazonで販売中。",
+      url: "https://www.amazon.co.jp/dp/B0GTYYW9NG",
     },
     {
       id: "yes-or-no",
-      title: "YES or NO（匿名YES/NOパーティーゲーム）",
+      title: "YES or NO",
       category: "Webサービス / リアルタイム通信 / エンタメ",
       summary:
-        "その場で出し合った質問に、スマホから匿名でYES/NOを答えるパーティーゲーム。登録なしで遊べる。",
+        "普段聞けないことを、匿名のYESとNOでこっそり聞いてみよう。誰が答えたかは、誰にも分かりません。",
       highlight: "99人の一斉回答で==失敗した操作0件・集計の不一致0件==",
       image: { src: "/images/projects/yes-or-no.webp", alt: "YES or NO のロゴ" },
       video: {
@@ -120,10 +155,36 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         height: 1280,
         label: "YES or NO の紹介動画。スマホから匿名で質問を出し、みんなが匿名で答え、結果発表で盛り上がる",
       },
-      tags: ["Next.js", "Cloudflare Workers", "Durable Objects", "WebSocket", "BigQuery"],
+      team: "cmiru",
+      tags: ["ゲーム企画", "友人の声から"],
       originKind: "trigger",
       origin:
         "友人から、みんなで集まる場で遊べるゲームがほしいという声を聞いたのが始まり。人前では答えにくい質問でも本音が聞けて、事前準備のいる匿名アンケートと違い、その場で質問を出し合える、登録なしのゲームとして作った。",
+      interview: [
+        {
+          q: "どうして作ったんですか？",
+          a: [
+            "チームメンバーの友人からの要望でした。匿名で質問できるゲームがほしいと言われたのがきっかけですね。",
+            "人前だと答えにくい質問ってありますよね。でも匿名なら本音が聞けるんです。誰が答えたかはわからないので、ちょうど良いハラハラ感があります。",
+          ],
+        },
+        {
+          q: "大人数で遊んでも大丈夫ですか？",
+          a: [
+            "大丈夫です！",
+            "実は最初の作りだと、大人数が一斉に答えたときにうまく動かなかったんです。そこで仕組みごと作り直しました。",
+            "99人で一斉に答える試験をして、失敗も集計のずれも0件だったので、安心して遊んでもらえると思います。",
+          ],
+        },
+        {
+          q: "遊んだデータは残るんですか？",
+          a: [
+            "ゲームのデータは24時間で消えます！",
+            "ニックネームや、誰がどう答えたかは、ルームを作ってから24時間で消すようにしています。名前やメールアドレスの登録もありません。",
+            "ただ、お題を良くしていくために、お題の文とYES・NOの人数だけは、誰のものか分からない形にして残しています。",
+          ],
+        },
+      ],
       features: [
         {
           label: "参加する",
@@ -162,19 +223,45 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     },
     {
       id: "machinaka-bingo",
-      title: "街なかビンゴ（街歩きビンゴアプリ）",
+      title: "街なかビンゴ",
       category: "モバイルアプリ / 企画開発 / 地域・おでかけ",
       summary:
-        "街で見つけたものでマスを埋めていく、散歩やおでかけ向けのビンゴアプリ。",
+        "いつもの散歩道が、ちょっとした宝探しになるかも。一人でも友達とでも。ぜひ遊んでみてね。",
       highlight: "==App StoreとGoogle Playで公開==",
       image: {
         src: "/images/projects/machinaka-bingo.webp",
         alt: "街なかビンゴのアプリ画面と、街並みのイラスト",
       },
-      tags: ["Flutter", "Firebase", "iOS", "Android"],
+      team: "cmiru",
+      tags: ["サービス企画", "友人の声から"],
       originKind: "trigger",
       origin:
         "友人たちが普段から遊んでいた、街で見つけたものでマスを埋めていく手作りのビンゴを、本人たちの声を受けてアプリにした。既存のビンゴアプリは抽選型が中心で、街歩きと組み合わせて遊べるものは少なかった。",
+      interview: [
+        {
+          q: "どうやって遊ぶんですか？",
+          a: [
+            "見つけたら写真を撮るだけです。",
+            "まずビンゴカードを作ります。自分で好きな言葉を入れてもいいですし、おすすめのテーマから選んだり、おまかせで作ったりもできます。",
+            "あとは街を歩いて、見つけたものを写真付きでマスに記録していきます。完成したカードは画像で残せるので、思い出にもなりますよ！",
+          ],
+        },
+        {
+          q: "友達と一緒に遊べますか？",
+          a: [
+            "遊べます。同じカードでどっちが先にビンゴになるか、競ってみるのも楽しいと思います。",
+            "作ったカードをリンクで送れる機能も実装予定です。",
+          ],
+        },
+        {
+          q: "どんな場面で遊んでほしいですか？",
+          a: [
+            "いつもの散歩や、旅行先で遊んでほしいです。",
+            "知っている道でも、探しながら歩くと意外と見つからなかったり、今まで気づかなかったものが見つかったりするんです。",
+            "友達との街歩きや、子どもとのお出かけにもぜひ！",
+          ],
+        },
+      ],
       features: [
         {
           label: "カードを作る",
@@ -186,13 +273,13 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         },
         {
           label: "友達に送る",
-          text: "作ったカードを、リンクで友達に送れる。",
+          text: "作ったカードをリンクで友達に送る機能は、これから実装する予定。",
         },
       ],
       techPoints: [
         {
-          label: "リンク1本で共有",
-          text: "カードはFirestoreを使ったリンクで共有し、受け取った人はWeb版からも遊べるようにした。",
+          label: "リンク1本で共有（予定）",
+          text: "カードをリンクで共有し、受け取った人がWeb版からも遊べるようにする機能は、これから実装する予定。",
         },
         {
           label: "公開した後も育てる",
@@ -205,24 +292,55 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     },
     {
       id: "pictogram-workshop",
-      title: "伝わるピクトグラムをデザインしよう！（小学生向けワークショップ）",
+      title: "伝わるピクトグラムをデザインしよう！",
       category: "イベント出展 / ワークショップ / 教育",
       summary:
-        "出された状況を、形と色だけで伝えるピクトグラムを作る、小学生向けのワークショップ。企画し、当日は講師として進めた。",
+        "言葉を使わずに、形の組み合わせだけで伝えられるかな？ 小学生のみんなと一緒に、ピクトグラムを作るワークショップをしました。",
       highlight: "==堺市主催の探究イベントに出展==、作品は特設サイトで公開",
       image: {
         src: "/images/projects/pictogram-workshop.webp",
         alt: "作品展示特設サイトの表紙。「これ、どんな状況!? 伝わるピクトグラムをデザインしよう！」の題字と、色とりどりの丸・三角・四角",
       },
+      team: "cmiru",
       tags: ["ワークショップ企画", "講師", "ピクトグラム"],
-      link: "https://pictogram.cmiru.com/",
+      originKind: "trigger",
+      origin:
+        "堺市主催の、小学生のための夏の探究イベントに出展した。出された状況を、形と色だけで伝えるピクトグラムを作るワークショップを企画し、当日は講師として進めた。",
+      interview: [
+        {
+          q: "どんなワークショップなんですか？",
+          a: [
+            "形の組み合わせだけで、状況を伝える絵を作るワークショップです！",
+            "「バナナの皮注意」、「雲の上です」などのお題を出して、言葉を使わなくても伝わるピクトグラムを、小学生のみんなに考えてもらいました。",
+            "堺市が開いた、小学生のための夏の探究イベントで実施しました。",
+          ],
+        },
+        {
+          q: "どうしてピクトグラムを題材にしたんですか？",
+          a: [
+            "ピクトグラムにはシンプルながらも伝わる工夫が施されていて、人に伝えることを考える題材としてピッタリだと考えました。",
+            "ピクトグラムは言葉が使えないので、何を残して何を削るかを自分で考えないといけません。絵が得意かどうかは関係なく、誰でも考えるところから楽しめるのが良いなと思いました。",
+          ],
+        },
+        {
+          q: "子どもたちの作品はどうでしたか？",
+          a: [
+            "想像以上に伝わるピクトグラムでした。",
+            "僕だと思いつかないような使い方がたくさん出てきて、僕のほうが勉強になりましたね。",
+            "みんなの作品は特設サイトで見られるので、ぜひ見てみてください。",
+          ],
+        },
+      ],
+      features: [],
+      techPoints: [],
+      url: "https://pictogram.cmiru.com/",
     },
     {
       id: "memo-sync",
-      title: "ちょこメモ（Chrome拡張機能）",
-      category: "個人開発 / ブラウザ拡張 / 生産性",
+      title: "ちょこメモ",
+      category: "ブラウザ拡張 / 生産性",
       summary:
-        "すぐ書けて、複数のPCに同期できる、日本語のシンプルなメモのChrome拡張機能。",
+        "ブラウザ上からちょこっとメモを書ける。そんなChrome拡張機能です。",
       image: {
         src: "/images/projects/memo-sync.webp",
         alt: "ちょこメモのアイコンと、チェックリストと表を書いたメモの画面",
@@ -234,10 +352,36 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         height: 720,
         label: "ちょこメモの紹介動画。メモを書き、番号のタブで切り替え、2台のPCで同期し、画像ごとAIに渡し、秘密を伏せてコピーする",
       },
-      tags: ["JavaScript", "Chrome拡張機能", "Manifest V3", "CodeMirror", "Google Drive API"],
+      team: "solo",
+      tags: ["自分の不便から", "道具づくり"],
       originKind: "trigger",
       origin:
         "使っていたメモの拡張機能は、日本語での使いやすさや、複数のPCでの同期に物足りなさがあった。そこで、開いてすぐ書けて、どのPCでも同じメモが見られる道具を、自分で作ることにした。",
+      interview: [
+        {
+          q: "メモの拡張機能はたくさんありますが、どうして自分で作ったんですか？",
+          a: [
+            "今まで使っていたメモの拡張機能は、日本語だと使いにくかったり、PCを変えるとメモが見られなかったりしたんです。",
+            "Notionだったり、Googleドキュメントだとタブを切り替えないとですが、メモって思いついたときにすぐ書きたいですよね。",
+            "だから、開いてすぐ書けて、どのPCでも同じメモが見られるものを自分で作りました。",
+          ],
+        },
+        {
+          q: "AIにそのまま渡せる機能があるそうですね？",
+          a: [
+            "そうなんです！",
+            "僕はAIにコードを書いてもらうことが多いので、メモに書いた文章と画像を、まとめてコピーして貼れるようにしました。",
+            "ただ、メモにはパスワードとかを書いてしまうこともありますよね。なので、それらしい文字を見つけたら、コピーする前に伏せられるようにもしています。",
+          ],
+        },
+        {
+          q: "メモの中身は、どこに保存されるんですか？",
+          a: [
+            "自分のPCと、Chromeの同期かGoogleドライブの中だけです。",
+            "僕の元には何も送られません。なので、安心してお使いください。",
+          ],
+        },
+      ],
       // できることは、紹介ページ（app/apps/chocomemo/page.tsx）の文を写したもの。紹介ページを直したら、ここも合わせる
       features: [
         {
@@ -289,19 +433,47 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     },
     {
       id: "my-travel",
-      title: "My Travel Map（旅の絵日記サイト）",
-      category: "個人開発 / Webサービス / 地図",
+      title: "たくまっぷ",
+      category: "Webサービス / 地図",
       summary:
-        "行った場所を地図にピンで残し、旅ごとの絵日記として見せる、ねこと歩く旅の記録サイト。",
+        "僕が遊びに行った先を記録するところ。ただ記録するだけじゃなくて、一緒に遊んだ人やサイトを訪れた人に面白いと思ってもらえるサイトにできたらいいなあ。",
       highlight: "本番で公開し、==26の旅・156か所の足あとを記録==",
       image: {
         src: "/images/projects/my-travel.webp",
         alt: "My Travel Map の題字と、旅の写真と、絵本風の日本地図",
       },
-      tags: ["Next.js", "Cloudflare Workers", "D1", "R2", "MapLibre"],
+      team: "solo",
+      tags: ["自分のための記録", "体験設計"],
       originKind: "trigger",
       origin:
         "旅行や登山、食べ歩きで行った場所を、あとから振り返る場所がなかった。行った場所を地図で一目で見られて、眺めるだけでも楽しい自分用の記録を作ることにした。",
+      interview: [
+        {
+          q: "他にも旅行記録アプリってありそうですが、どうして作ったんですか？",
+          a: [
+            "言うなれば自己満です！",
+            "旅行が好きなので、それを見返せるようなものが欲しいというのが一番にありますね。",
+            "今まで人が経験してきたことって本当に価値があると思うんです。ただ、僕は記憶力がいい方ではなくて、忘れっぽいところがあります。だからよく色んなことを記録するようにしてます。",
+            "けど、ただ記録するだけじゃ面白くないですよね。だから作りました。",
+          ],
+        },
+        {
+          q: "せっかく作ったのに、サービス化はしないんですか？",
+          a: [
+            "しないです！",
+            "本当は皆も使えるようにしたいですけど、似たサービスは多く存在していますし、人に使って満足してもらえるほど良いものであるとは思っていません。",
+            "ただ、友達からの使いたいという声が思ったよりも多かったので、僕の友達が使えるようにはするかも？です笑",
+          ],
+        },
+        {
+          q: "あなたのことを知らない人が見ても、楽しめますか？",
+          a: [
+            "楽しめると思います！",
+            "知らない人でも、場所のクイズだったり、おまかせで旅をお見せする機能があるので、行く場所の参考になったり、楽しんでもらえるかなと思います。",
+            "ぜひ見に来てください！",
+          ],
+        },
+      ],
       features: [
         {
           label: "本のようにめくる",
@@ -337,20 +509,47 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
   en: [
     {
       id: "picotouch",
-      title: "Animal PicoTouch (NFC Board Game)",
+      title: "Animal PicoTouch",
       category: "New Business / Product Planning / Entertainment",
       summary:
-        "A family Hit&Blow-style board game played by tapping NFC cards, linked with an iOS app.",
+        "A number-deduction board game you play by tapping cards on a phone. Make it a match with family or friends!",
       highlight:
-        "==Showcased at Board Game Market (Makuhari Messe)==; now available on Amazon",
+        "==Showcased at Board Game Market at Makuhari Messe==; now available on Amazon",
       image: {
         src: "/images/projects/picotouch.webp",
         alt: "The Animal PicoTouch logo and illustrated animal cards",
       },
-      tags: ["Flutter", "GCP", "NFC", "iOS"],
+      team: "cmiru",
+      tags: ["Corporate Collaboration", "Game Design", "Trade Show"],
       originKind: "problem",
       origin:
         "CMIRU, where I serve as an executive, was approached by a partner company that wanted to expand sales of its NFC cards. NFC cards were mostly used for business, such as NFC business cards, so we turned them into a game for families, something we had wanted to make ourselves.",
+      interview: [
+        {
+          q: "What kind of game is it?",
+          a: [
+            "It's a game where everyone tries to guess one number, like Hit & Blow!",
+            "Each time you answer, you get two hints: \"Hit\" for digits that are right and in the right place, and \"Blow\" for digits that are right but in the wrong place. Using those, the first person to get it wins.",
+            "The right to answer goes to whoever taps their card on the phone.",
+          ],
+        },
+        {
+          q: "Why did you make it about tapping cards?",
+          a: [
+            "Having people tap with a card let us create a new kind of gameplay.",
+            "You don't answer in turn. Whoever wants to answer taps and answers. Toward the end, when the answer is almost clear, everyone rushes to tap at once, so it comes down to a split second.",
+            "And because the game itself runs on a single phone screen, everyone ends up looking at the same place. The history of answers can be viewed in the browser on each person's own phone.",
+          ],
+        },
+        {
+          q: "How did it go when people actually played it?",
+          a: [
+            "A wider range of people enjoyed it than I expected.",
+            "We exhibited at Board Game Market at Makuhari Messe, and not only families but also visitors from overseas played it.",
+            "It's on sale on Amazon now, so if you're curious, please take a look.",
+          ],
+        },
+      ],
       features: [
         {
           label: "Pick a partner",
@@ -387,13 +586,14 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         "Proposed a family-focused direction and planned a Hit&Blow-style board game using NFC cards. Also designed how the work is split between the app and the web.",
       result:
         "==Showcased at Board Game Market in Makuhari Messe== (Dec 2025), receiving strong traction from both international visitors and families. Now available on Amazon.",
+      url: "https://www.amazon.co.jp/dp/B0GTYYW9NG",
     },
     {
       id: "yes-or-no",
-      title: "YES or NO (Anonymous Yes/No Party Game)",
+      title: "YES or NO",
       category: "Web Service / Real-time Communication / Entertainment",
       summary:
-        "A party game where everyone answers on-the-spot questions with an anonymous YES or NO from their phone, with no sign-up needed.",
+        "Quietly ask what you normally can't, with anonymous YES and NO answers. Nobody can tell who answered what.",
       highlight:
         "==Zero failed operations and zero result mismatches== with 99 players answering at once",
       image: { src: "/images/projects/yes-or-no.webp", alt: "The YES or NO logo" },
@@ -404,10 +604,36 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         height: 1280,
         label: "YES or NO promo video: asking a question anonymously from a phone, everyone answering anonymously, and the results reveal",
       },
-      tags: ["Next.js", "Cloudflare Workers", "Durable Objects", "WebSocket", "BigQuery"],
+      team: "cmiru",
+      tags: ["Game Design", "From Friends' Requests"],
       originKind: "trigger",
       origin:
         "It started when a friend told us they wanted a game to play when everyone gets together. We built a sign-up-free game that draws out honest answers to questions that are hard to answer in front of others and, unlike anonymous surveys that need advance setup, lets people ask questions on the spot.",
+      interview: [
+        {
+          q: "Why did you make it?",
+          a: [
+            "It was a request from a friend of one of our team members. They said they wanted a game where you can ask questions anonymously, and that's how it started.",
+            "Some questions are hard to answer in front of people, right? But when it's anonymous, you hear what people really think. You can't tell who answered what, so there's just the right amount of suspense.",
+          ],
+        },
+        {
+          q: "Does it hold up with a large group?",
+          a: [
+            "It does!",
+            "Actually, the first version didn't work well when a large group answered all at once. So we rebuilt how it works from the ground up.",
+            "We ran a test with 99 people answering at the same time, and there were zero failures and zero mismatches in the tally, so I think you can play with peace of mind.",
+          ],
+        },
+        {
+          q: "Is the data from a game kept?",
+          a: [
+            "Game data is deleted after 24 hours!",
+            "Nicknames and who answered what are set to be deleted 24 hours after the room is created. There's no sign-up with a name or email address either.",
+            "That said, to make the question prompts better, we keep just the question text and the YES and NO counts, in a form that can't be traced back to anyone.",
+          ],
+        },
+      ],
       features: [
         {
           label: "Join",
@@ -446,19 +672,45 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     },
     {
       id: "machinaka-bingo",
-      title: "Machinaka Bingo (Town-Walking Bingo App)",
+      title: "Machinaka Bingo",
       category: "Mobile App / Product Planning / Local & Outings",
       summary:
-        "A bingo app for walks and outings: fill in the squares with things you find around town.",
+        "Your usual walk might turn into a little treasure hunt. On your own or with friends. Give it a try!",
       highlight: "==Released on the App Store and Google Play==",
       image: {
         src: "/images/projects/machinaka-bingo.webp",
         alt: "The Machinaka Bingo app screen with an illustrated townscape",
       },
-      tags: ["Flutter", "Firebase", "iOS", "Android"],
+      team: "cmiru",
+      tags: ["Service Planning", "From Friends' Requests"],
       originKind: "trigger",
       origin:
         "Some friends of ours already played a homemade bingo, filling in squares with things they found around town, and when they asked for an app, we built one. Most bingo apps are draw-based, and few are designed to be played while walking around town.",
+      interview: [
+        {
+          q: "How do you play?",
+          a: [
+            "When you find something, you just take a photo.",
+            "First you make a bingo card. You can type in any words you like, pick from the suggested themes, or let the app make one for you.",
+            "Then you walk around town and record what you find on the squares, with photos. You can save the finished card as an image, so it becomes a keepsake too!",
+          ],
+        },
+        {
+          q: "Can you play with friends?",
+          a: [
+            "You can. I think it's fun to use the same card and race to see who gets bingo first.",
+            "A feature for sending a card you made by link is also planned.",
+          ],
+        },
+        {
+          q: "When would you like people to play it?",
+          a: [
+            "On your usual walk, or when you're traveling.",
+            "Even on a street you know, once you start looking, things can be surprisingly hard to find, and you notice things you never noticed before.",
+            "It's great for walking around town with friends, or an outing with kids too!",
+          ],
+        },
+      ],
       features: [
         {
           label: "Make a card",
@@ -470,13 +722,13 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         },
         {
           label: "Send to friends",
-          text: "Send the card you made to friends with a link.",
+          text: "Sending the card you made to friends with a link is planned.",
         },
       ],
       techPoints: [
         {
-          label: "Share with one link",
-          text: "Cards are shared through links backed by Firestore, and recipients can also play on the web.",
+          label: "Share with one link (planned)",
+          text: "Sharing cards by link, so recipients can also play on the web, is planned.",
         },
         {
           label: "Keeps growing after release",
@@ -489,25 +741,56 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     },
     {
       id: "pictogram-workshop",
-      title: "Let's Design Pictograms That Communicate! (Workshop for Kids)",
+      title: "Let's Design Pictograms That Communicate!",
       category: "Event / Workshop / Education",
       summary:
-        "A workshop where elementary school students design pictograms that convey a given situation using only shapes and colors. Planned it and led the sessions as the instructor.",
+        "Can you get it across just by combining shapes, with no words? I ran a workshop making pictograms together with elementary school kids.",
       highlight:
         "==Exhibited at a summer inquiry event hosted by Sakai City==; the kids' works are shown on a special website",
       image: {
         src: "/images/projects/pictogram-workshop.webp",
         alt: "Cover of the exhibition website, with the Japanese title \"Let's design pictograms that communicate!\" and colorful circles, triangles and squares",
       },
+      team: "cmiru",
       tags: ["Workshop Planning", "Instructor", "Pictograms"],
-      link: "https://pictogram.cmiru.com/",
+      originKind: "trigger",
+      origin:
+        "Exhibited at a summer inquiry event for elementary school students hosted by Sakai City. Planned a workshop on designing pictograms that convey a given situation using only shapes and colors, and led the sessions as the instructor.",
+      interview: [
+        {
+          q: "What kind of workshop is it?",
+          a: [
+            "It's a workshop where you make a picture that conveys a situation just by combining shapes!",
+            "We gave prompts like \"Watch out for banana peels\" and \"Above the clouds\", and had elementary school kids come up with pictograms that get the message across without words.",
+            "We ran it at a summer inquiry event for elementary school students held by Sakai City.",
+          ],
+        },
+        {
+          q: "Why did you choose pictograms as the theme?",
+          a: [
+            "Pictograms are simple, yet full of ideas that make them understood, so I thought they were a perfect subject for thinking about how to get something across to people.",
+            "You can't use words in a pictogram, so you have to decide for yourself what to keep and what to cut. It doesn't matter whether you're good at drawing. I liked that anyone can enjoy it, starting from the thinking.",
+          ],
+        },
+        {
+          q: "How were the kids' works?",
+          a: [
+            "The pictograms got the message across better than I imagined.",
+            "They came up with so many ways of using shapes that I would never have thought of. I was the one learning from them.",
+            "You can see everyone's works on the special website, so please have a look.",
+          ],
+        },
+      ],
+      features: [],
+      techPoints: [],
+      url: "https://pictogram.cmiru.com/",
     },
     {
       id: "memo-sync",
-      title: "Choco Memo (Chrome Extension)",
-      category: "Personal Project / Browser Extension / Productivity",
+      title: "Choco Memo",
+      category: "Browser Extension / Productivity",
       summary:
-        "A simple Japanese-friendly note-taking Chrome extension that opens instantly and syncs across PCs.",
+        "Jot down a quick note right from your browser. That's the kind of Chrome extension it is.",
       image: {
         src: "/images/projects/memo-sync.webp",
         alt: "The Choco Memo icon and a note with a checklist and a table",
@@ -519,10 +802,36 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         height: 720,
         label: "Choco Memo promo video: writing a note, switching tabs, syncing between two PCs, passing a note with images to an AI, and masking secrets before copying",
       },
-      tags: ["JavaScript", "Chrome Extension", "Manifest V3", "CodeMirror", "Google Drive API"],
+      team: "solo",
+      tags: ["From My Own Needs", "Tool Making"],
       originKind: "trigger",
       origin:
         "The note extensions I used fell short on ease of use in Japanese and on syncing across several PCs. So I decided to build my own: one that is ready to write in the moment it opens and shows the same notes on every PC.",
+      interview: [
+        {
+          q: "There are lots of note extensions. Why did you build your own?",
+          a: [
+            "The note extensions I had been using were awkward in Japanese, and I couldn't see my notes when I switched PCs.",
+            "With Notion or Google Docs you have to switch tabs, but a note is something you want to write the moment it comes to mind, right?",
+            "So I built my own: it opens ready to write, and shows the same notes on any PC.",
+          ],
+        },
+        {
+          q: "I hear you can hand your notes straight to an AI?",
+          a: [
+            "That's right!",
+            "I often have AI write code for me, so I made it possible to copy the text and images in a note together and paste them in.",
+            "But sometimes you end up writing things like passwords in a note, don't you? So when it finds text that looks like one, you can mask it before copying.",
+          ],
+        },
+        {
+          q: "Where are the notes stored?",
+          a: [
+            "Only on your own PC, and in Chrome sync or Google Drive.",
+            "Nothing is sent to me. So please use it with peace of mind.",
+          ],
+        },
+      ],
       features: [
         {
           label: "Write",
@@ -573,19 +882,47 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     },
     {
       id: "my-travel",
-      title: "My Travel Map (Travel Picture Diary)",
-      category: "Personal Project / Web Service / Maps",
+      title: "Takumap",
+      category: "Web Service / Maps",
       summary:
-        "A travel record site that pins the places I have been on a map and shows each trip as a picture diary, walked with a cat.",
+        "A place to record where I have gone to have fun. More than just a record, I hope it becomes a site that the people I went with, and anyone who visits, find fun.",
       highlight: "Live in production, ==recording 26 trips and 156 places==",
       image: {
         src: "/images/projects/my-travel.webp",
         alt: "The My Travel Map title, a travel photo, and a picture-book map of Japan",
       },
-      tags: ["Next.js", "Cloudflare Workers", "D1", "R2", "MapLibre"],
+      team: "solo",
+      tags: ["A Record for Myself", "Experience Design"],
       originKind: "trigger",
       origin:
         "I had no place to look back on where I had been for trips, hikes, and food outings. I decided to make a record for myself that shows every place on a map at a glance and is fun just to browse.",
+      interview: [
+        {
+          q: "There seem to be plenty of travel log apps already. Why did you make your own?",
+          a: [
+            "Honestly, it's just for my own satisfaction!",
+            "I love traveling, so more than anything, I wanted something that lets me look back on my trips.",
+            "I think the things people have experienced are truly valuable. But my memory isn't great, and I tend to forget things, so I try to record all sorts of things.",
+            "Still, just recording isn't much fun, is it? So I built this.",
+          ],
+        },
+        {
+          q: "You went to the trouble of building it. Won't you turn it into a service?",
+          a: [
+            "Nope!",
+            "I'd love for everyone to be able to use it, but there are already plenty of similar services, and I don't think it's good enough to satisfy other people.",
+            "That said, more friends than I expected told me they want to use it, so I might open it up to my friends. Maybe? haha",
+          ],
+        },
+        {
+          q: "Can someone who doesn't know you still enjoy it?",
+          a: [
+            "I think so!",
+            "There is a guess-the-place quiz, and a mode that picks a trip and shows it to you. So even if you don't know me, it might give you ideas for where to go next, and I hope it's fun to look through.",
+            "Please come and have a look!",
+          ],
+        },
+      ],
       features: [
         {
           label: "Turn the pages",
