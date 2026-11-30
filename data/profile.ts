@@ -37,7 +37,8 @@ export const profileDataByLocale: Record<Locale, ProfileData> = {
 そして、そんなワクワクを実現するために、しっかり考えて、動いて、形にしていく。それが私の強みです。
 逆に弱みはというと、猫が大好きなのに猫アレルギーなところです笑
 
-ここにある作品から、少しでもワクワクを感じてもらえたら嬉しいです。`,
+そんな私が、ワクワクを詰め込んでつくった作品たちです。
+ここにある作品から、少しでもワクワクを感じてもらえたらうれしいです。`,
     interests: ["旅行", "登山", "ゲーム", "映画", "アニメ", "パズル", "筋トレ", "猫"],
     skills: [
       "自然言語処理",
@@ -58,7 +59,8 @@ What if this could be more fun? What if it could come across better? What if it 
 And to make them real, I think them through, take action, and turn them into something tangible. That is my strength.
 My weakness, on the other hand: I love cats, but I am allergic to them, haha.
 
-I hope the work here gives you a little of that excitement too.`,
+These are the works I packed that excitement into.
+I hope they give you a little of it too.`,
     interests: ["Travel", "Hiking", "Games", "Movies", "Anime", "Puzzles", "Working out", "Cats"],
     skills: [
       "Natural Language Processing",
