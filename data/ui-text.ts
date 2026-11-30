@@ -3,7 +3,6 @@ import {
   Briefcase,
   Code,
   FlaskConical,
-  Newspaper,
   User,
   type LucideIcon,
 } from "lucide-react";
@@ -22,7 +21,6 @@ export interface UiText {
   skillsTitle: string;
   careerTitle: string;
   publicationTitle: string;
-  articleTitle: string;
   projectTitle: string;
   projectStatusOngoing: string;
   projectProblemLabel: string;
@@ -47,11 +45,6 @@ export interface UiText {
   projectPrev: string;
   projectNext: string;
   publicationLinkFallback: string;
-  articleSource: string;
-  articleDate: string;
-  articleHeading: string;
-  articleSummary: string;
-  readArticle: string;
   openMenu: string;
   closeMenu: string;
   email: { copy: string; copied: string; hint: string };
@@ -65,7 +58,6 @@ const nav: UiText["nav"] = [
   { name: "Career", href: "/#career", icon: Briefcase },
   { name: "Publications", href: "/#publications", icon: Award },
   { name: "Projects", href: "/#projects", icon: Code },
-  { name: "Articles", href: "/#articles", icon: Newspaper },
 ];
 
 export const uiTextByLocale: Record<Locale, UiText> = {
@@ -81,7 +73,6 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     skillsTitle: "Skills",
     careerTitle: "Career",
     publicationTitle: "Publications & Awards",
-    articleTitle: "Articles & Blog",
     projectTitle: "Projects",
     projectStatusOngoing: "進行中",
     projectProblemLabel: "背景課題",
@@ -102,12 +93,6 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     projectPrev: "前のプロジェクト",
     projectNext: "次のプロジェクト",
     publicationLinkFallback: "リンク",
-    articleSource: "Cmiru Blog",
-    articleDate: "2025.10",
-    articleHeading: "GitHub Spec-kitの内部動作から学ぶ、仕様駆動開発（SDD）",
-    articleSummary:
-      "GitHub CopilotのようなAIツールを活用しつつ、どのように仕様を中心においた開発サイクルを回していくかについての考察。",
-    readArticle: "記事を読む",
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
     email: {
@@ -134,7 +119,6 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     skillsTitle: "Skills",
     careerTitle: "Career",
     publicationTitle: "Publications & Awards",
-    articleTitle: "Articles & Blog",
     projectTitle: "Projects",
     projectStatusOngoing: "In Progress",
     projectProblemLabel: "Problem",
@@ -155,13 +139,6 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     projectPrev: "Previous project",
     projectNext: "Next project",
     publicationLinkFallback: "Link",
-    articleSource: "Cmiru Blog",
-    articleDate: "2025.10",
-    articleHeading:
-      "Learning Specification-Driven Development (SDD) from the Internals of GitHub Spec-kit",
-    articleSummary:
-      "A practical discussion on how to run a specification-centered development cycle while leveraging AI tools such as GitHub Copilot.",
-    readArticle: "Read Article",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     email: {
