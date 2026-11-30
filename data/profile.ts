@@ -30,11 +30,14 @@ export const interviewAnswererIcon = "/images/interview-cat.webp";
 export const profileDataByLocale: Record<Locale, ProfileData> = {
   ja: {
     iconAlt: "並崎 功真のアイコン（紺色の猫と、頭に座るハムスターのイラスト）",
-    about: `私は考えることが好きです。
-どうすればもっと面白くできるのか。どうすればもっと伝わりやすくなるのか。どうすれば面倒が減って、みんながやりたいことに時間を使えるのか。ふとしたときにも考えてしまいます。
-「もっとよくできる」に気づき、考え抜き、動いて、形になるまでもっていく。それが私の強みです。
-私の特性としては、よく食べ、よく遊び、よく夜更かしをします。
-弱点は、猫が好きなのに猫アレルギーなところです。`,
+    about: `ようこそ！まずはじめに、ちょっとだけ自己紹介を。
+
+私は、ワクワクすることが大好きです。
+もっと面白くできたら。もっと伝えることができたら。もっとみんなの負担を減らすことができたら。気がつけば、そんなワクワクを思い描いています。
+そして、そんなワクワクを実現するために、しっかり考えて、動いて、形にしていく。それが私の強みです。
+逆に弱みはというと、猫が大好きなのに猫アレルギーなところです笑
+
+ここにある作品から、少しでもワクワクを感じてもらえたら嬉しいです。`,
     interests: ["旅行", "登山", "ゲーム", "映画", "アニメ", "パズル", "筋トレ", "猫"],
     skills: [
       "自然言語処理",
@@ -48,11 +51,14 @@ export const profileDataByLocale: Record<Locale, ProfileData> = {
   },
   en: {
     iconAlt: "Takuma Namisaki's icon, an illustration of a navy cat with a hamster sitting on its head",
-    about: `I love to think.
-How can this be more fun? How can it be easier to understand? How can the tedious parts shrink, so everyone has more time for what they want to do? I find myself thinking about these questions even in idle moments.
-Noticing where things could be better, thinking them through, taking action, and carrying them all the way to a finished result: that is my strength.
-As for my traits, I eat well, play hard, and often stay up late.
-My weakness: I love cats, but I am allergic to them.`,
+    about: `Welcome! First, a quick introduction.
+
+I love things that get me excited.
+What if this could be more fun? What if it could come across better? What if it could take more of the load off everyone? Before I know it, I am picturing exciting ideas like these.
+And to make them real, I think them through, take action, and turn them into something tangible. That is my strength.
+My weakness, on the other hand: I love cats, but I am allergic to them, haha.
+
+I hope the work here gives you a little of that excitement too.`,
     interests: ["Travel", "Hiking", "Games", "Movies", "Anime", "Puzzles", "Working out", "Cats"],
     skills: [
       "Natural Language Processing",
