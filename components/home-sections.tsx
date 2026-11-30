@@ -1,5 +1,4 @@
 import { AboutSection } from "@/components/sections/about-section";
-import { ArticlesSection } from "@/components/sections/articles-section";
 import { CareerSection } from "@/components/sections/career-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { PublicationsSection } from "@/components/sections/publications-section";
@@ -15,7 +14,6 @@ export function HomeSections() {
       <CareerSection />
       <PublicationsSection />
       <ProjectsSection />
-      <ArticlesSection />
     </>
   );
 }

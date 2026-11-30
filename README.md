@@ -9,7 +9,6 @@ https://namisakitakuma.github.io
 - **About**: プロフィール、興味のある分野、スキル
 - **Career**: 経歴
 - **Publications**: 論文・発表・受賞
-- **Articles & Blog**: 記事・ブログ
 - **Projects**: 開発・企画に関わったプロダクト
 
 日本語と英語の表示を切り替えられます。
