@@ -29,7 +29,8 @@ export function projectMetadata(locale: Locale, id: string): Metadata {
   if (!project) return {};
   return {
     title: project.title,
-    description: project.summary,
+    // ==…== は蛍光ペンの印なので、説明文からは外す
+    description: project.summary.replaceAll("==", ""),
     alternates: languageAlternates(locale, `/projects/${id}/`),
   };
 }

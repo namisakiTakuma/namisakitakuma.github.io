@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Database, ExternalLink } from "lucide-react";
+import { MarkedText } from "@/components/marked-text";
 import { ProjectHighlight } from "@/components/project-highlight";
-import { ProjectTags } from "@/components/project-tags";
 import { RevealSection } from "@/components/sections/reveal-section";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -86,14 +86,13 @@ export function ProjectsSection() {
                       </CardHeader>
                       <CardContent className="flex-1 space-y-3">
                         <p className="text-sm text-neutral-600 leading-relaxed">
-                          {project.summary}
+                          <MarkedText text={project.summary} />
                         </p>
                         {project.highlight && (
                           <ProjectHighlight text={project.highlight} />
                         )}
                       </CardContent>
-                      <CardFooter className="flex flex-wrap items-end justify-between gap-3 pb-6">
-                        <ProjectTags tags={project.tags} />
+                      <CardFooter className="flex pb-6">
                         <span className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-neutral-500 group-hover:text-neutral-900 transition-colors">
                           {detail ? t.projectMore : t.projectVisitSite}
                           {detail ? (

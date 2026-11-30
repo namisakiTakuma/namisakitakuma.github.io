@@ -71,7 +71,9 @@ export function ProjectDetail({ id }: { id: string }) {
       <header className="space-y-4">
         <p className="text-sm text-neutral-500">
           <span className="font-medium text-neutral-700">
-            {project.team === "solo" ? t.projectTeamSolo : t.projectTeamCmiru}
+            {project.team === "solo"
+              ? t.projectTeamSoloShort
+              : t.projectTeamCmiruShort}
           </span>
           {" / "}
           {project.category}
@@ -84,7 +86,7 @@ export function ProjectDetail({ id }: { id: string }) {
         </h1>
         <ProjectTags tags={project.tags} />
         <p className="text-base text-neutral-700 leading-relaxed">
-          {project.summary}
+          <MarkedText text={project.summary} />
         </p>
         {project.highlight && (
           <ProjectHighlight text={project.highlight} className="text-base" />

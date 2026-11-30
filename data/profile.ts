@@ -31,7 +31,7 @@ export const profileDataByLocale: Record<Locale, ProfileData> = {
   ja: {
     iconAlt: "並崎 功真のアイコン（紺色の猫と、頭に座るハムスターのイラスト）",
     about: `私は考えることが好きです。
-どうすればもっと面白くできるのか。どうすればもっと伝わりやすくなるのか。どうすればもっと皆の負担が減るのか。ふとしたときにも考えてしまいます。
+どうすればもっと面白くできるのか。どうすればもっと伝わりやすくなるのか。どうすれば面倒が減って、みんながやりたいことに時間を使えるのか。ふとしたときにも考えてしまいます。
 「もっとよくできる」に気づき、考え抜き、動いて、形になるまでもっていく。それが私の強みです。
 私の特性としては、よく食べ、よく遊び、よく夜更かしをします。
 弱点は、猫が好きなのに猫アレルギーなところです。`,
@@ -49,7 +49,7 @@ export const profileDataByLocale: Record<Locale, ProfileData> = {
   en: {
     iconAlt: "Takuma Namisaki's icon, an illustration of a navy cat with a hamster sitting on its head",
     about: `I love to think.
-How can this be more fun? How can it be easier to understand? How can it take more of the burden off everyone? I find myself thinking about these questions even in idle moments.
+How can this be more fun? How can it be easier to understand? How can the tedious parts shrink, so everyone has more time for what they want to do? I find myself thinking about these questions even in idle moments.
 Noticing where things could be better, thinking them through, taking action, and carrying them all the way to a finished result: that is my strength.
 As for my traits, I eat well, play hard, and often stay up late.
 My weakness: I love cats, but I am allergic to them.`,
