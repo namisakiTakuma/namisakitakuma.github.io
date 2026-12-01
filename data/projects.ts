@@ -438,7 +438,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         "僕が遊びに行った先を記録するところ。ただ記録するだけじゃなくて、一緒に遊んだ人やサイトを訪れた人に==面白いと思ってもらえるサイト==にできたらいいな！",
       image: {
         src: "/images/projects/my-travel.webp",
-        alt: "My Travel Map の題字と、旅の写真と、絵本風の日本地図",
+        alt: "たくまっぷの題字と、足あとの数が丸で出ている地球儀と、地図を見る紺色の猫",
       },
       team: "solo",
       tags: ["自分のための記録", "体験設計"],
@@ -883,7 +883,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         "A place to record where I have gone to have fun. More than just a record, I hope it becomes ==a site that the people I went with, and anyone who visits, find fun==!",
       image: {
         src: "/images/projects/my-travel.webp",
-        alt: "The My Travel Map title, a travel photo, and a picture-book map of Japan",
+        alt: "The Takumap title, a globe with circles counting the places visited, and a navy cat looking at a map",
       },
       team: "solo",
       tags: ["A Record for Myself", "Experience Design"],
