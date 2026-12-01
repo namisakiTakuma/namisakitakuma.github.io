@@ -3,13 +3,13 @@ interface ProjectCardFields {
   id: string;
   title: string;
   category: string;
-  // 一覧のカードに出す、ひとことの説明
+  // 一覧のカードに出す、ひとことの説明。==…== で囲むと蛍光ペンが引かれる。成果の一文がないものは、ここに引く
   summary: string;
   // 一覧のカードで目立たせる成果。==…== で囲むと蛍光ペンが引かれる
   highlight?: string;
   // 一覧のカードの上に出す画像（1200:630 にそろえて public/images/projects/ に置く）。ないときは薄いアイコンだけの枠になる
   image?: { src: string; alt: string };
-  // 誰と作ったか。個人か、シーみる（チーム）か。一覧はこれで2つに分けて並べ、詳細ページでは分類の前に出す。
+  // 誰と作ったか。個人か、シーみるのチームか。一覧はこれで2つに分けて並べ、詳細ページでは分類の前に出す。
   // 企業との共同制作は、タグの「企業との協業」で示す
   team: "solo" | "cmiru";
   // 企画の側から見たタグ（何をしたか・どう始まったか）。技術は詳細ページの「技術の見どころ」の文に書く
@@ -63,7 +63,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "picotouch",
       title: "アニマル ピコタッチ",
-      category: "新規事業 / 企画開発 / エンタメ",
+      category: "ボードゲーム / 数字推理",
       summary:
         "カードをスマホにタッチして遊ぶ数字推理ボードゲーム。家族や友達と、勝負にしてみてね。",
       highlight: "==幕張メッセのボードゲームマーケットで展示==、Amazonで販売中",
@@ -143,10 +143,9 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "yes-or-no",
       title: "YES or NO",
-      category: "Webサービス / リアルタイム通信 / エンタメ",
+      category: "Webゲーム / 匿名の質問",
       summary:
-        "普段聞けないことを、匿名のYESとNOでこっそり聞いてみよう。誰が答えたかは、誰にも分かりません。",
-      highlight: "99人の一斉回答で==失敗した操作0件・集計の不一致0件==",
+        "普段聞けないことを、==匿名のYESとNO==でこっそり聞いてみよう。誰が答えたかは、誰にも分かりません。",
       image: { src: "/images/projects/yes-or-no.webp", alt: "YES or NO のロゴ" },
       video: {
         src: "https://portfolio-media.ta-namisaki.workers.dev/yes-or-no-promo-v1.mp4",
@@ -224,7 +223,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "machinaka-bingo",
       title: "街なかビンゴ",
-      category: "モバイルアプリ / 企画開発 / 地域・おでかけ",
+      category: "スマホアプリ / 街歩き",
       summary:
         "いつもの散歩道が、ちょっとした宝探しになるかも。一人でも友達とでも。ぜひ遊んでみてね。",
       highlight: "==App StoreとGoogle Playで公開==",
@@ -293,7 +292,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "pictogram-workshop",
       title: "伝わるピクトグラムをデザインしよう！",
-      category: "イベント出展 / ワークショップ / 教育",
+      category: "ワークショップ / 小学生向け",
       summary:
         "言葉を使わずに、形の組み合わせだけで伝えられるかな？ 小学生のみんなと一緒に、ピクトグラムを作るワークショップをしました。",
       highlight: "==堺市主催の探究イベントに出展==、作品は特設サイトで公開",
@@ -338,9 +337,9 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "memo-sync",
       title: "ちょこメモ",
-      category: "ブラウザ拡張 / 生産性",
+      category: "Chrome拡張機能 / メモ",
       summary:
-        "ブラウザ上からちょこっとメモを書ける。そんなChrome拡張機能です。",
+        "==ブラウザ上からちょこっとメモを書ける==。そんなChrome拡張機能です。",
       image: {
         src: "/images/projects/memo-sync.webp",
         alt: "ちょこメモのアイコンと、チェックリストと表を書いたメモの画面",
@@ -434,10 +433,9 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "my-travel",
       title: "たくまっぷ",
-      category: "Webサービス / 地図",
+      category: "Webサイト / 旅の記録",
       summary:
-        "僕が遊びに行った先を記録するところ。ただ記録するだけじゃなくて、一緒に遊んだ人やサイトを訪れた人に面白いと思ってもらえるサイトにできたらいいなあ。",
-      highlight: "本番で公開し、==26の旅・156か所の足あとを記録==",
+        "僕が遊びに行った先を記録するところ。ただ記録するだけじゃなくて、一緒に遊んだ人やサイトを訪れた人に==面白いと思ってもらえるサイト==にできたらいいな！",
       image: {
         src: "/images/projects/my-travel.webp",
         alt: "My Travel Map の題字と、旅の写真と、絵本風の日本地図",
@@ -503,14 +501,13 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         },
       ],
       url: "https://my-travel.ta-namisaki.workers.dev",
-      status: "ongoing",
     },
   ],
   en: [
     {
       id: "picotouch",
       title: "Animal PicoTouch",
-      category: "New Business / Product Planning / Entertainment",
+      category: "Board Game / Number Deduction",
       summary:
         "A number-deduction board game you play by tapping cards on a phone. Make it a match with family or friends!",
       highlight:
@@ -591,11 +588,9 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "yes-or-no",
       title: "YES or NO",
-      category: "Web Service / Real-time Communication / Entertainment",
+      category: "Web Game / Anonymous Questions",
       summary:
-        "Quietly ask what you normally can't, with anonymous YES and NO answers. Nobody can tell who answered what.",
-      highlight:
-        "==Zero failed operations and zero result mismatches== with 99 players answering at once",
+        "Quietly ask what you normally can't, with ==anonymous YES and NO answers==. Nobody can tell who answered what.",
       image: { src: "/images/projects/yes-or-no.webp", alt: "The YES or NO logo" },
       video: {
         src: "https://portfolio-media.ta-namisaki.workers.dev/yes-or-no-promo-v1.mp4",
@@ -673,7 +668,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "machinaka-bingo",
       title: "Machinaka Bingo",
-      category: "Mobile App / Product Planning / Local & Outings",
+      category: "Mobile App / City Walks",
       summary:
         "Your usual walk might turn into a little treasure hunt. On your own or with friends. Give it a try!",
       highlight: "==Released on the App Store and Google Play==",
@@ -742,7 +737,7 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "pictogram-workshop",
       title: "Let's Design Pictograms That Communicate!",
-      category: "Event / Workshop / Education",
+      category: "Workshop / For Elementary Students",
       summary:
         "Can you get it across just by combining shapes, with no words? I ran a workshop making pictograms together with elementary school kids.",
       highlight:
@@ -788,9 +783,9 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "memo-sync",
       title: "Choco Memo",
-      category: "Browser Extension / Productivity",
+      category: "Chrome Extension / Notes",
       summary:
-        "Jot down a quick note right from your browser. That's the kind of Chrome extension it is.",
+        "==Jot down a quick note right from your browser==. That's the kind of Chrome extension it is.",
       image: {
         src: "/images/projects/memo-sync.webp",
         alt: "The Choco Memo icon and a note with a checklist and a table",
@@ -883,10 +878,9 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
     {
       id: "my-travel",
       title: "Takumap",
-      category: "Web Service / Maps",
+      category: "Website / Travel Log",
       summary:
-        "A place to record where I have gone to have fun. More than just a record, I hope it becomes a site that the people I went with, and anyone who visits, find fun.",
-      highlight: "Live in production, ==recording 26 trips and 156 places==",
+        "A place to record where I have gone to have fun. More than just a record, I hope it becomes ==a site that the people I went with, and anyone who visits, find fun==!",
       image: {
         src: "/images/projects/my-travel.webp",
         alt: "The My Travel Map title, a travel photo, and a picture-book map of Japan",
@@ -952,7 +946,6 @@ export const projectsDataByLocale: Record<Locale, ProjectEntry[]> = {
         },
       ],
       url: "https://my-travel.ta-namisaki.workers.dev",
-      status: "ongoing",
     },
   ],
 };

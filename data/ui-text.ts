@@ -34,6 +34,9 @@ export interface UiText {
   // プロジェクトの札の先頭に出す、誰と作ったか
   projectTeamSolo: string;
   projectTeamCmiru: string;
+  // 詳細ページの上に、分類の前に出す短い言い方
+  projectTeamSoloShort: string;
+  projectTeamCmiruShort: string;
   // インタビューの吹き出しの話し手（画面の読み上げ用。見た目には出さない）
   projectInterviewAsker: string;
   projectInterviewAnswerer: string;
@@ -82,8 +85,10 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     projectTechPointsLabel: "技術の見どころ",
     projectRoleLabel: "担当",
     projectResultLabel: "結果",
-    projectTeamSolo: "個人",
-    projectTeamCmiru: "チーム（シーみる）",
+    projectTeamSolo: "個人で作ったもの",
+    projectTeamCmiru: "チームで作ったもの",
+    projectTeamSoloShort: "個人",
+    projectTeamCmiruShort: "チーム",
     projectInterviewAsker: "聞き手",
     projectInterviewAnswerer: "並崎",
     projectMore: "詳しく見る",
@@ -128,8 +133,10 @@ export const uiTextByLocale: Record<Locale, UiText> = {
     projectTechPointsLabel: "Technical Highlights",
     projectRoleLabel: "My Role",
     projectResultLabel: "Result",
-    projectTeamSolo: "Personal",
-    projectTeamCmiru: "Team (CMIRU)",
+    projectTeamSolo: "Built on My Own",
+    projectTeamCmiru: "Built with a Team",
+    projectTeamSoloShort: "Personal",
+    projectTeamCmiruShort: "Team",
     projectInterviewAsker: "Interviewer",
     projectInterviewAnswerer: "Takuma",
     projectMore: "Details",
